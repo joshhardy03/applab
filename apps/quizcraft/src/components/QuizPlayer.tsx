@@ -122,7 +122,7 @@ function GameScreen({
 
   const [value, setValue] = useState('');
   const prevFound = useRef(game.found);
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
   useEffect(() => {
     if (game.found > prevFound.current) {
@@ -220,7 +220,7 @@ function SpotlightGameScreen({
 
   const [value, setValue] = useState('');
   const [flash, setFlash] = useState<'correct' | 'wrong' | null>(null);
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
   const prevCurrentId = useRef(game.currentId);
   useEffect(() => {
