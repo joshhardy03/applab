@@ -81,6 +81,8 @@ jobs:
             [ -f "$dir/app.json" ] || continue
             slug=$(basename "$dir")
             echo "Exporting $slug"
+            # Apps can regenerate data files first (e.g. QuizCraft's public/quizzes.json).
+            (cd "$dir" && npm run --if-present prepare-export)
             (cd "$dir" && npx expo export --platform web --output-dir "$GITHUB_WORKSPACE/out/$slug")
           done
           ls out

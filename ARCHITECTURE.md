@@ -44,3 +44,10 @@ Nothing is built on the server. Native Android/iOS builds go through EAS Build (
 - The Supabase URL and anon key reach the build as GitHub Actions **variables**
   (`SUPABASE_URL`, `SUPABASE_ANON_KEY`), exposed to Expo as `EXPO_PUBLIC_*`. The service-role
   key is never used by apps or stored anywhere in this project.
+
+## Apps
+
+| App | Folder | Lives at | Notes |
+|---|---|---|---|
+| Daily Quiz Tracker | `apps/dailyquiz` | `apps.trade-bot.uk/preview/dailyquiz/` | Supabase accounts and groups |
+| QuizCraft | `apps/quizcraft` | `quiz.trade-bot.uk` (`/var/www/quizcraft`) | Built for the site root; `deploy.sh` copies the export there, keeping `images/`. Its `/preview/quizcraft/` copy loads data from the root, so use the real site. |

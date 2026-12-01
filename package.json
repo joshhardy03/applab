@@ -6,7 +6,7 @@
     "packages/*"
   ],
   "scripts": {
-    "test": "tsx --test packages/*/src/*.test.ts apps/*/src/*.test.ts",
+    "test": "tsx --test packages/*/src/*.test.ts apps/*/src/*.test.ts apps/*/core/*.test.ts",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {

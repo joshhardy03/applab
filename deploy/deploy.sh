@@ -34,5 +34,13 @@ if git ls-remote --exit-code --heads origin previews >/dev/null; then
     echo "Previews: $(ls data/previews | tr '\n' ' ')"
 fi
 
+# QuizCraft's real home is quiz.trade-bot.uk (static files served by nginx from
+# /var/www/quizcraft). Its build expects to sit at the site root. images/ on the server
+# isn't part of the build (downloaded there separately), so it's never touched.
+if [ -f data/previews/quizcraft/index.html ] && [ -w /var/www/quizcraft ]; then
+    rsync -a --delete --exclude 'images/' data/previews/quizcraft/ /var/www/quizcraft/
+    echo "QuizCraft published to /var/www/quizcraft"
+fi
+
 sudo systemctl restart applab-web
 echo "Deployed applab at $(date)"

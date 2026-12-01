@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "QuizCraft",
+    "slug": "quizcraft",
+    "version": "0.2.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#FFFFFF"
+    },
+    "ios": {
+      "bundleIdentifier": "uk.tradebot.quizcraft",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "uk.tradebot.quizcraft",
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "QuizCraft",
+      "shortName": "QuizCraft",
+      "description": "JetPunk-style quiz app \u2014 type the answers before time runs out",
+      "themeColor": "#534AB7",
+      "backgroundColor": "#FFFFFF",
+      "lang": "en"
+    }
+  }
+}

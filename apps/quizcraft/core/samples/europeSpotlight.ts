@@ -1,0 +1,68 @@
+import type { Quiz, QuizAnswer } from '../quiz';
+
+// 39 European countries — same answers as europeMap but with spotlight mode.
+// The regionIds must match the GeoJSON feature IDs (ISO Alpha-3).
+const RAW: [string, string, ...string[]][] = [
+  ['ALB', 'Albania'],
+  ['AND', 'Andorra'],
+  ['AUT', 'Austria'],
+  ['BLR', 'Belarus'],
+  ['BEL', 'Belgium'],
+  ['BIH', 'Bosnia and Herzegovina', 'Bosnia', 'Herzegovina'],
+  ['BGR', 'Bulgaria'],
+  ['HRV', 'Croatia'],
+  ['CYP', 'Cyprus'],
+  ['CZE', 'Czech Republic', 'Czechia'],
+  ['DNK', 'Denmark'],
+  ['EST', 'Estonia'],
+  ['FIN', 'Finland'],
+  ['FRA', 'France'],
+  ['DEU', 'Germany'],
+  ['GRC', 'Greece'],
+  ['HUN', 'Hungary'],
+  ['ISL', 'Iceland'],
+  ['IRL', 'Ireland'],
+  ['ITA', 'Italy'],
+  ['XKX', 'Kosovo'],
+  ['LVA', 'Latvia'],
+  ['LIE', 'Liechtenstein'],
+  ['LTU', 'Lithuania'],
+  ['LUX', 'Luxembourg'],
+  ['MLT', 'Malta'],
+  ['MDA', 'Moldova'],
+  ['MCO', 'Monaco'],
+  ['MNE', 'Montenegro'],
+  ['NLD', 'Netherlands', 'Holland'],
+  ['MKD', 'North Macedonia', 'Macedonia'],
+  ['NOR', 'Norway'],
+  ['POL', 'Poland'],
+  ['PRT', 'Portugal'],
+  ['ROU', 'Romania'],
+  ['RUS', 'Russia', 'Russian Federation'],
+  ['SMR', 'San Marino'],
+  ['SRB', 'Serbia'],
+  ['SVK', 'Slovakia'],
+  ['SVN', 'Slovenia'],
+  ['ESP', 'Spain'],
+  ['SWE', 'Sweden'],
+  ['CHE', 'Switzerland'],
+  ['UKR', 'Ukraine'],
+  ['GBR', 'United Kingdom', 'UK', 'Britain', 'Great Britain'],
+  ['VAT', 'Vatican City', 'Vatican', 'Holy See'],
+];
+
+const answers: QuizAnswer[] = RAW.map(([regionId, name, ...aliases]) => ({
+  id: regionId,
+  display: name,
+  accept: [name, ...aliases],
+  layout: { regionId },
+}));
+
+export const europeSpotlightQuiz: Quiz = {
+  id: 'europe-spotlight',
+  title: 'Europe: One Country at a Time',
+  description: 'A country highlights — type its name or skip. Cycle through all 46 European countries.',
+  timeLimitSec: 900,
+  board: { type: 'map', geo: 'europe', mode: 'spotlight' },
+  answers,
+};
