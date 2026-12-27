@@ -10,6 +10,7 @@ declare class TickWidgetModule extends NativeModule<{ onChange: () => void }> {
   getState(): string;
   setHabits(json: string): void;
   setDone(day: string, id: string, done: boolean): void;
+  buzz(allDone: boolean): void;
   addWidget(): boolean;
 }
 
@@ -18,6 +19,9 @@ const KEY = "dailyticks.v1";
 
 /** Asks the launcher to place the widget; null where there is no widget (web, iOS). */
 export const addWidget = native ? () => native.addWidget() : null;
+
+/** Vibrates for a tick; stronger when the whole day is done. Does nothing on web. */
+export const buzz = (allDone: boolean) => native?.buzz(allDone);
 
 export function useStore() {
   const [today, setToday] = useState(() => localDayKey());

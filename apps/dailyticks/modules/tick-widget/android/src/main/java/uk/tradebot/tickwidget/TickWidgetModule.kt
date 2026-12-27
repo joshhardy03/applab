@@ -32,6 +32,8 @@ class TickWidgetModule : Module() {
       TickWidgetProvider.refresh(context)
     }
 
+    Function("buzz") { allDone: Boolean -> Buzz.play(context, allDone) }
+
     Function("addWidget") {
       val manager = AppWidgetManager.getInstance(context)
       manager.isRequestPinAppWidgetSupported &&

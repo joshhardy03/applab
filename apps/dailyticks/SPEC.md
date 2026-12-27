@@ -4,6 +4,8 @@ A daily checklist (work out, learn, eat clean...) that is quickest to use from t
 
 - **Widget:** today's habits as real checkboxes; a tap ticks or unticks without opening the app.
   Resizable, and adds columns as it gets wider (Z Fold cover and inner screens). Resets at midnight.
+- **Feedback:** a light buzz and a pop for each tick; a stronger buzz, confetti (app) and a solid
+  "All done" header (widget) when the day is finished.
 - **Today:** the same list, plus the last 7 days so a missed tick can be fixed.
 - **Progress:** 12-week heatmap, and streak, best streak and 30-day rate per habit.
 - **Habits:** name, emoji and which weekdays count. Days off never break a streak.

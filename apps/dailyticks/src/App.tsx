@@ -2,9 +2,11 @@ import React, { useState } from "react";
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { Confetti } from "./Confetti";
+import { dayProgress, setDone } from "./habits";
 import { Habits } from "./Habits";
 import { Progress } from "./Progress";
-import { useStore } from "./store";
+import { buzz, useStore } from "./store";
 import { longDay, Today } from "./Today";
 import { useColors } from "./ui";
 
@@ -23,12 +25,22 @@ function Main() {
   const c = useColors();
   const { today, state, tick, saveHabits } = useStore();
   const [picked, setTab] = useState<Tab>("today");
+  const [burst, setBurst] = useState(0);
   // Unfolded: Today and Progress share the screen, so Progress needs no tab.
   const wide = useWindowDimensions().width >= 640;
   const tabs: Tab[] = wide ? ["today", "habits"] : ["today", "progress", "habits"];
   const tab = wide && picked === "progress" ? "today" : picked;
 
   if (!state) return <View style={{ flex: 1, backgroundColor: c.bg }} />;
+
+  const tickWithFeedback = (id: string, day: string, done: boolean) => {
+    tick(id, day, done);
+    if (!done) return;
+    const p = dayProgress(setDone(state, id, day, true), day);
+    const allDone = p.done === p.total;
+    buzz(allDone);
+    if (allDone) setBurst((n) => n + 1);
+  };
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.bg }}>
@@ -38,7 +50,7 @@ function Main() {
       </Text>
       <View style={{ flex: 1, flexDirection: "row" }}>
         <Pane>
-          {tab === "today" && <Today state={state} today={today} tick={tick} />}
+          {tab === "today" && <Today state={state} today={today} tick={tickWithFeedback} />}
           {tab === "progress" && <Progress state={state} today={today} />}
           {tab === "habits" && <Habits habits={state.habits} today={today} save={saveHabits} />}
         </Pane>
@@ -52,6 +64,7 @@ function Main() {
           </Pressable>
         ))}
       </View>
+      {burst > 0 && <Confetti key={burst} />}
     </SafeAreaView>
   );
 }

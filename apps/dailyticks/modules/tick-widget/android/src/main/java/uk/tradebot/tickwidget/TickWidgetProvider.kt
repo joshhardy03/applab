@@ -24,6 +24,7 @@ class TickWidgetProvider : AppWidgetProvider() {
         val done = intent.getBooleanExtra(RemoteViews.EXTRA_CHECKED, false)
         // Always today's date, even if the widget was drawn before midnight.
         TickStore.setDone(context, TickStore.today(), id, done)
+        if (done) Buzz.play(context, allDone = TickStore.dueToday(context).all { it.done })
         refresh(context)
         TickWidgetModule.notifyChanged()
       }
@@ -52,13 +53,18 @@ class TickWidgetProvider : AppWidgetProvider() {
     private fun render(context: Context): RemoteViews {
       val items = TickStore.dueToday(context)
       val done = items.count { it.done }
+      val allDone = items.isNotEmpty() && done == items.size
       val views = RemoteViews(context.packageName, R.layout.tick_widget)
       views.setTextViewText(R.id.tick_day, SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(Date()))
       views.setTextViewText(
         R.id.tick_count,
-        if (items.isNotEmpty() && done == items.size) context.getString(R.string.tick_all_done)
+        if (allDone) context.getString(R.string.tick_all_done)
         else context.getString(R.string.tick_count, done, items.size)
       )
+      // A finished day turns the header solid, so it shows at a glance.
+      views.setInt(R.id.tick_header, "setBackgroundResource", if (allDone) R.drawable.tick_header_done else 0)
+      views.setColor(R.id.tick_day, "setTextColor", if (allDone) R.color.tick_on_accent else R.color.tick_text)
+      views.setColor(R.id.tick_count, "setTextColor", if (allDone) R.color.tick_on_accent else R.color.tick_muted)
       views.setProgressBar(R.id.tick_progress, maxOf(items.size, 1), done, false)
 
       val rows = RemoteViews.RemoteCollectionItems.Builder().setHasStableIds(true).setViewTypeCount(1)

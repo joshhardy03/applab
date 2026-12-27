@@ -3,7 +3,7 @@
   <string name="tick_widget_name">Daily Ticks</string>
   <string name="tick_widget_description">Tick off today\'s habits from your home screen</string>
   <string name="tick_count">%1$d of %2$d</string>
-  <string name="tick_all_done">All done</string>
+  <string name="tick_all_done">All done 🎉</string>
   <string name="tick_empty">Nothing planned today</string>
   <string name="tick_preview_count">2 of 3</string>
   <string name="tick_preview_workout">💪 Work out</string>

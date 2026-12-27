@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Animated, Platform, Pressable, Text, View } from "react-native";
 import { addDays } from "@applab/core";
 import { dayProgress, isDone, isDue, State, streaks, weekday } from "./habits";
 import { Bar, Card, useColors } from "./ui";
@@ -49,7 +49,7 @@ export function Today({ state, today, tick }: {
           <Text style={{ color: c.text, fontSize: 18, fontWeight: "700", flexShrink: 1 }}>
             {day === today ? "Today" : longDay(day)}
           </Text>
-          <Text style={{ color: c.muted, fontSize: 16 }}>{p.done} of {p.total}</Text>
+          <Text style={{ color: c.muted, fontSize: 16 }}>{p.total > 0 && p.done === p.total ? "All done 🎉" : `${p.done} of ${p.total}`}</Text>
         </View>
         <Bar value={p.total ? p.done / p.total : 0} />
       </Card>
@@ -59,25 +59,43 @@ export function Today({ state, today, tick }: {
       )}
       {due.map((h) => {
         const done = isDone(state, h.id, day);
-        const run = streaks(state, h, today).current;
         return (
-          <Pressable key={h.id} onPress={() => tick(h.id, day, !done)}
-            accessibilityRole="checkbox" accessibilityState={{ checked: done }} accessibilityLabel={h.name}
-            style={({ pressed }) => ({
-              flexDirection: "row", alignItems: "center", gap: 14, padding: 16, minHeight: 68, borderRadius: 20,
-              backgroundColor: done ? c.soft : c.card, opacity: pressed ? 0.75 : 1,
-            })}>
-            <View style={{
-              width: 30, height: 30, borderRadius: 10, borderWidth: 2, alignItems: "center", justifyContent: "center",
-              borderColor: done ? c.accent : c.muted, backgroundColor: done ? c.accent : "transparent",
-            }}>
-              {done && <Text style={{ color: c.onAccent, fontSize: 17, fontWeight: "800", lineHeight: 21 }}>✓</Text>}
-            </View>
-            <Text style={{ color: c.text, fontSize: 18, fontWeight: "600", flex: 1 }}>{`${h.emoji} ${h.name}`.trim()}</Text>
-            {run > 1 && <Text style={{ color: c.muted, fontSize: 15 }}>{run} in a row</Text>}
-          </Pressable>
+          <Row key={h.id} label={`${h.emoji} ${h.name}`.trim()} name={h.name} done={done}
+            run={streaks(state, h, today).current} onPress={() => tick(h.id, day, !done)} />
         );
       })}
     </View>
+  );
+}
+
+function Row({ label, name, done, run, onPress }: {
+  label: string; name: string; done: boolean; run: number; onPress: () => void;
+}) {
+  const c = useColors();
+  const [pop] = useState(() => new Animated.Value(1));
+  const press = () => {
+    if (!done) {
+      pop.setValue(0.6);
+      Animated.spring(pop, { toValue: 1, friction: 3, tension: 160, useNativeDriver: Platform.OS !== "web" }).start();
+    }
+    onPress();
+  };
+  return (
+    <Pressable onPress={press}
+      accessibilityRole="checkbox" accessibilityState={{ checked: done }} accessibilityLabel={name}
+      style={({ pressed }) => ({
+        flexDirection: "row", alignItems: "center", gap: 14, padding: 16, minHeight: 68, borderRadius: 20,
+        backgroundColor: done ? c.soft : c.card, opacity: pressed ? 0.75 : 1,
+      })}>
+      <Animated.View style={{
+        width: 30, height: 30, borderRadius: 10, borderWidth: 2, alignItems: "center", justifyContent: "center",
+        borderColor: done ? c.accent : c.muted, backgroundColor: done ? c.accent : "transparent",
+        transform: [{ scale: pop }],
+      }}>
+        {done && <Text style={{ color: c.onAccent, fontSize: 17, fontWeight: "800", lineHeight: 21 }}>✓</Text>}
+      </Animated.View>
+      <Text style={{ color: c.text, fontSize: 18, fontWeight: "600", flex: 1 }}>{label}</Text>
+      {run > 1 && <Text style={{ color: c.muted, fontSize: 15 }}>{run} in a row</Text>}
+    </Pressable>
   );
 }

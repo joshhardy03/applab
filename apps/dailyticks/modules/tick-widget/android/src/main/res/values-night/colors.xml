@@ -7,4 +7,5 @@
   <color name="tick_accent">#2DD4BF</color>
   <color name="tick_soft">#143A36</color>
   <color name="tick_card">#15201F</color>
+  <color name="tick_on_accent">#04211E</color>
 </resources>

@@ -13,7 +13,8 @@
     android:minHeight="40dp"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingHorizontal="6dp">
+    android:layout_marginBottom="6dp"
+    android:paddingHorizontal="10dp">
     <TextView
       android:id="@+id/tick_day"
       android:layout_width="0dp"
