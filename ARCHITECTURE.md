@@ -51,3 +51,4 @@ Nothing is built on the server. Native Android/iOS builds go through EAS Build (
 |---|---|---|---|
 | Daily Quiz Tracker | `apps/dailyquiz` | `apps.trade-bot.uk/preview/dailyquiz/` | Supabase accounts and groups |
 | QuizCraft | `apps/quizcraft` | `quiz.trade-bot.uk` (`/var/www/quizcraft`) | Built for the site root; `deploy.sh` copies the export there, keeping `images/`. Its `/preview/quizcraft/` copy loads data from the root, so use the real site. |
+| Daily Ticks | `apps/dailyticks` | `apps.trade-bot.uk/preview/dailyticks/` | On-device data; Kotlin home-screen widget in `modules/tick-widget`. `android-dailyticks.yml` builds a sideload APK onto the `apk-dailyticks` branch. |

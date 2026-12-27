@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@android:id/background"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/tick_background"
+  android:orientation="vertical"
+  android:padding="10dp">
+  <LinearLayout
+    android:id="@+id/tick_header"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="40dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="6dp">
+    <TextView
+      android:id="@+id/tick_day"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="1"
+      android:ellipsize="end"
+      android:maxLines="1"
+      android:textColor="@color/tick_text"
+      android:textSize="16sp"
+      android:textStyle="bold" />
+    <TextView
+      android:id="@+id/tick_count"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:textColor="@color/tick_muted"
+      android:textSize="14sp" />
+  </LinearLayout>
+  <ProgressBar
+    android:id="@+id/tick_progress"
+    style="@android:style/Widget.ProgressBar.Horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="6dp"
+    android:layout_marginHorizontal="6dp"
+    android:layout_marginBottom="8dp"
+    android:max="3"
+    android:progress="0"
+    android:progressDrawable="@drawable/tick_progress" />
+  <GridView
+    android:id="@+id/tick_list"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:columnWidth="140dp"
+    android:horizontalSpacing="6dp"
+    android:listSelector="@android:color/transparent"
+    android:numColumns="auto_fit"
+    android:stretchMode="columnWidth"
+    android:verticalSpacing="6dp" />
+  <TextView
+    android:id="@+id/tick_empty"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:gravity="center"
+    android:text="@string/tick_empty"
+    android:textColor="@color/tick_muted"
+    android:textSize="15sp"
+    android:visibility="gone" />
+</LinearLayout>

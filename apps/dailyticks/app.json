@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Daily Ticks",
+    "slug": "dailyticks",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "uk.tradebot.dailyticks",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "uk.tradebot.dailyticks",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon-foreground.png",
+        "backgroundColor": "#0f766e"
+      }
+    },
+    "web": {
+      "output": "single",
+      "bundler": "metro",
+      "name": "Daily Ticks",
+      "shortName": "Daily Ticks",
+      "themeColor": "#0f766e"
+    },
+    "experiments": {
+      "baseUrl": "/preview/dailyticks"
+    }
+  }
+}

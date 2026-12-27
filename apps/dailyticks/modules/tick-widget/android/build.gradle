@@ -1,0 +1,15 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'uk.tradebot.tickwidget'
+version = '0.1.0'
+
+android {
+  namespace "uk.tradebot.tickwidget"
+  defaultConfig {
+    versionCode 1
+    versionName '0.1.0'
+  }
+}

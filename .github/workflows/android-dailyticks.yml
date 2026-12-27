@@ -1,0 +1,58 @@
+# Builds an installable Daily Ticks APK (arm64 phones) for sideloading, with no Expo or Play account.
+# The APK is published as a single commit on the `apk-dailyticks` branch. It is signed with the
+# Expo template's public debug key: fine for a personal install, not for the Play Store.
+name: android-dailyticks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/dailyticks/**"
+      - "packages/core/**"
+      - ".github/workflows/android-dailyticks.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: android-dailyticks
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run typecheck -w dailyticks
+
+      - name: Build APK
+        working-directory: apps/dailyticks
+        run: |
+          npx expo prebuild --platform android --no-install
+          cd android
+          ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a
+
+      - name: Publish to apk-dailyticks branch
+        run: |
+          mkdir out
+          cp apps/dailyticks/android/app/build/outputs/apk/release/app-release.apk out/dailyticks.apk
+          cd out
+          git init -q -b apk-dailyticks
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dailyticks.apk
+          git commit -q -m "Daily Ticks APK for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" apk-dailyticks

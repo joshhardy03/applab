@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="tick_bg">#F3F7F6</color>
+  <color name="tick_text">#1A1D21</color>
+  <color name="tick_muted">#5D6773</color>
+  <color name="tick_line">#D9E4E2</color>
+  <color name="tick_accent">#0F766E</color>
+  <color name="tick_soft">#D5EFEB</color>
+  <color name="tick_card">#FFFFFF</color>
+</resources>
